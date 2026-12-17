@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14131d">
+  <title>Круг ходов — камень, ножницы, бумага</title>
+  <link rel="stylesheet" href="./vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <main class="container arena">
+    <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 game-header">
+      <a class="brand" href="./" aria-label="Круг ходов, главная">
+        <span class="brand-icon" aria-hidden="true">↻</span>
+        КРУГ ХОДОВ
+      </a>
+      <button class="btn btn-settings" type="button" id="open-settings">Настройки</button>
+    </header>
+
+    <section class="arena-intro" aria-labelledby="game-title">
+      <h1 id="game-title">Камень, ножницы,<br><span>бумага.</span></h1>
+      <p>Выбери ход. Компьютер уже выбрал свой.</p>
+    </section>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <section class="game-panel" aria-labelledby="moves-title">
+          <div class="d-flex justify-content-between align-items-baseline gap-3 panel-head">
+            <h2 id="moves-title">Твой ход</h2>
+            <span id="move-count" class="text-secondary"></span>
+          </div>
+          <div id="moves" class="moves-grid"></div>
+          <p class="visually-hidden" id="status" role="status"></p>
+          <p id="error" class="game-error" role="alert" hidden></p>
+          <div id="round-result" class="round-result" hidden>
+            <div>
+              <h3 id="outcome"></h3>
+              <p id="matchup" class="mb-0"></p>
+            </div>
+          </div>
+          <button class="btn btn-lime mt-3" type="button" id="new-round" hidden>Сыграть ещё</button>
+        </section>
+      </div>
+      <div class="col-lg-4">
+        <section class="game-panel proof-panel" aria-labelledby="proof-title">
+          <h2 id="proof-title">Честность раунда</h2>
+          <p>До твоего выбора компьютер публикует HMAC своего хода. После раунда можно проверить совпадение.</p>
+          <div class="proof-value">
+            <span class="proof-label">HMAC до хода</span>
+            <code id="commitment">Подготовка раунда…</code>
+          </div>
+          <div id="proof-details" hidden>
+            <div class="proof-value">
+              <span class="proof-label">Ключ и данные хода</span>
+              <code id="reveal-key"></code>
+              <code id="reveal-message"></code>
+            </div>
+            <button class="btn btn-settings mt-3" type="button" id="verify-proof">Проверить HMAC</button>
+            <p id="proof-status" class="proof-status mb-0" role="status"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <header class="d-flex justify-content-between align-items-start gap-3">
+        <h2 id="settings-title">Настройки ходов</h2>
+        <button class="btn btn-settings" type="button" id="cancel-settings">Закрыть</button>
+      </header>
+      <p class="settings-guide">Ход побеждает предыдущую половину списка по кругу. Перетаскивай строки или меняй порядок стрелками.</p>
+      <ol id="settings-moves" class="settings-moves"></ol>
+      <p id="settings-error" class="game-error" role="alert" hidden></p>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-settings" type="button" id="remove-moves">−2 хода</button>
+        <button class="btn btn-settings" type="button" id="add-moves">+2 хода</button>
+        <button class="btn btn-lime ms-md-auto" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
