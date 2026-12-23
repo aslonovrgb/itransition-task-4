@@ -5,7 +5,8 @@ const movePresentation = new Map([
   ['Paper', { name: 'Бумага', symbol: '✋' }],
   ['Scissors', { name: 'Ножницы', symbol: '✌️' }],
 ]);
-const nameFragments = ['Комета', 'Орион', 'Пламя', 'Гром', 'Мираж', 'Кварц', 'Искра', 'Шторм', 'Космос', 'Фантом'];
+const nameConsonants = 'бвгдклмнпрстфх';
+const nameVowels = 'аеёиоу';
 const outcomes = { win: 'Ты выиграл!', lose: 'Компьютер выиграл', draw: 'Ничья' };
 const moveCountWords = { one: 'ход', few: 'хода', many: 'ходов' };
 const moveCountRules = new Intl.PluralRules('ru');
@@ -229,12 +230,14 @@ function renderSettings() {
 }
 
 function newName() {
-  const base = nameFragments[Math.floor(Math.random() * nameFragments.length)];
-  const taken = new Set(draft);
-  let name = base;
-  let suffix = 2;
-  while (taken.has(name)) name = base + ' ' + suffix++;
-  return name;
+  const taken = new Set(draft.map(move => move.trim().toLowerCase()));
+  const randomLetter = letters => letters[Math.floor(Math.random() * letters.length)];
+  const randomSyllable = () => randomLetter(nameConsonants) + randomLetter(nameVowels);
+
+  let name = randomSyllable() + randomSyllable() + randomSyllable();
+  // Add another syllable on collision, so a finite list of words never limits the game.
+  while (taken.has(name)) name += randomSyllable();
+  return name[0].toUpperCase() + name.slice(1);
 }
 
 elements['open-settings'].addEventListener('click', () => {
